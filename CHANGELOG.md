@@ -1,5 +1,11 @@
 # vitepress-comparison
 
+## 1.0.2
+
+### Patch Changes
+
+- 656dd02: Highlight a row only by a click on the title of its feature, and clear the highlight by another click.
+
 ## 1.0.1
 
 ### Patch Changes
