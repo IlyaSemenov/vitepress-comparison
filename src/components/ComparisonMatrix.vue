@@ -11,6 +11,9 @@ import ComparisonTip from "./ComparisonTip.vue"
 const props = defineProps<{ matrix: Matrix }>()
 
 /** The groups with the cells of each feature in the order of the columns, each with its project. */
+/** Whether any project has a version, so that every column reserves the line of a version and the names align. */
+const hasVersions = computed(() => props.matrix.projects.some(project => project.version))
+
 const groups = computed(() =>
   props.matrix.groups.map(group => ({
     ...group,
@@ -109,7 +112,7 @@ function toHref(href: string): string {
                 project.name
               }}</a>
               <template v-else>{{ project.name }}</template>
-              <span v-if="project.version" class="version">{{ project.version }}</span>
+              <span v-if="hasVersions" class="version">{{ project.version ?? "\u00a0" }}</span>
             </th>
           </tr>
         </thead>
