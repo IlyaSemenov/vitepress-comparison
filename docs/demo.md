@@ -10,7 +10,7 @@ import { demoMatrix } from "./demo-matrix"
 # Demo
 
 A matrix of fictional key-value stores, which shows every status and kind of link.
-Hover over, focus, or tap a feature to see what it means, and an icon to see what a store does.
-Click a row to highlight it and put its link in the address bar.
+Hover over or focus a feature title to see what it means, and hover over, focus, or tap an icon to see what a store does.
+Click or tap a feature title to highlight its row and put its link in the address bar, and click it again to clear both.
 
 <ComparisonMatrix :matrix="demoMatrix" />

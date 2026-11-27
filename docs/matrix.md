@@ -38,7 +38,8 @@ Each group is a titled set of rows, and each feature is a row:
 ```
 
 - The `id` of a group or a feature is the anchor of its row, unique on the page.
-  A click on the row of a feature highlights it and puts its link in the address bar.
+  A click on the title of a feature highlights its row, opens its description, and puts its link in the address bar.
+  A click on the title of a highlighted row clears the highlight and the link.
 - `link` of a group shows a link beside its title, such as to a more detailed comparison.
 - `description` of a feature opens in a popover from its title, with `research` linked as Research.
 

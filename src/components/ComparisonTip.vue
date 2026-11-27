@@ -3,7 +3,21 @@
 // The popover has a fixed position, so that the scroll container of the table does not clip it, and stays after the trigger in the DOM, so that Tab reaches its links.
 import { computed, inject, nextTick, onBeforeUnmount, ref, type Ref, watch } from "vue"
 
-const props = defineProps<{ id: string; label: string }>()
+const props = withDefaults(
+  defineProps<{
+    id: string
+    label: string
+    /**
+     * Whether the trigger is pressed, which makes it a toggle button, also when it is `false`.
+     * A click on a toggle button emits `toggle`, and the new value pins or closes the popover.
+     */
+    pressed?: boolean
+  }>(),
+  // Vue casts a missing boolean prop to `false`, which would make every trigger a toggle button.
+  { pressed: undefined },
+)
+
+const emit = defineEmits<{ toggle: [] }>()
 
 /** The id of the open popover of the matrix, so that one popover is open at a time. */
 const active = inject<Ref<string | null>>("comparison-tip", ref(null))
@@ -44,7 +58,7 @@ function scheduleHide() {
 }
 
 function onPointerEnter(event: PointerEvent) {
-  // A tap also enters, and its click then pins the popover.
+  // A tap also enters, and its click opens or closes the popover.
   if (event.pointerType === "mouse" && !isKeyboardInAnotherTip()) show()
 }
 
@@ -59,12 +73,19 @@ function onPointerLeave(event: PointerEvent) {
   if (event.pointerType === "mouse") scheduleHide()
 }
 
-function onClick() {
-  if (open.value && pinned.value) {
-    hide()
-  } else {
+async function onClick() {
+  let opens = !(open.value && pinned.value)
+  if (props.pressed !== undefined) {
+    emit("toggle")
+    // The parent updates `pressed` on the next render.
+    await nextTick()
+    opens = props.pressed
+  }
+  if (opens) {
     show()
     pinned.value = true
+  } else {
+    hide()
   }
 }
 
@@ -155,6 +176,7 @@ onBeforeUnmount(() => {
       class="trigger"
       :aria-label="label"
       :aria-expanded="open"
+      :aria-pressed="pressed"
       :aria-controls="open ? `${id}-tip` : undefined"
       @click="onClick"
     >

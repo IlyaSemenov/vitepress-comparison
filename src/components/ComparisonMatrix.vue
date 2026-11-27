@@ -37,14 +37,14 @@ function onHashChange() {
   selected.value = decodeURIComponent(location.hash.slice(1)) || null
 }
 
-/**
- * Highlights the clicked row and puts its link in the address bar, without scrolling to it.
- * A click on a link of the row is skipped, so that the link navigates from the address it was clicked at.
- */
-function selectRow(id: string, event: MouseEvent) {
-  if ((event.target as Element).closest("a")) return
-  selected.value = id
-  history.replaceState(history.state, "", `#${id}`)
+/** Highlights a row and puts its link in the address bar, without scrolling to it, or clears both when the row is highlighted. */
+function toggleRow(id: string) {
+  selected.value = selected.value === id ? null : id
+  history.replaceState(
+    history.state,
+    "",
+    selected.value ? `#${id}` : location.pathname + location.search,
+  )
 }
 
 onMounted(() => {
@@ -135,10 +135,14 @@ function toHref(href: string): string {
             :key="feature.id"
             class="row"
             :class="{ selected: feature.id === selected }"
-            @click="selectRow(feature.id, $event)"
           >
             <th class="feature" scope="row">
-              <ComparisonTip :id="feature.id" :label="feature.title">
+              <ComparisonTip
+                :id="feature.id"
+                :label="feature.title"
+                :pressed="feature.id === selected"
+                @toggle="toggleRow(feature.id)"
+              >
                 <template #trigger><span class="title" v-html="toHtml(feature.title)" /></template>
                 <span v-html="toHtml(feature.description)" />
                 <span v-if="feature.research" class="links">
