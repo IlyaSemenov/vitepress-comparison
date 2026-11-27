@@ -58,5 +58,7 @@ const icons: Record<Status, string> = {
 
 .unknown {
   color: var(--vp-c-text-3);
+  /* The lightest text color of the theme still draws as much attention as a status that was reviewed. */
+  opacity: 0.6;
 }
 </style>
