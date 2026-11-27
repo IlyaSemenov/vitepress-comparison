@@ -28,6 +28,7 @@ Do not catalog files or restate information evident from their names and locatio
 - Keep integration and package-boundary tests in `tests/`, importing the package by name: they see only the public API.
 - Render a new feature of the matrix in the demo of `docs/demo-matrix.ts`, whose build in CI renders the package by its name.
 - Name runtime tests `*.test.ts` and compile-only type tests `*.type-test.ts`.
+- Name an event handler of a component `handle<Event>`, such as `handleClick`: the `on` prefix names a listener, such as the `onClick` prop.
 - Keep `src/index.ts` limited to explicit public exports.
 - Export from `src/index.ts` every type that the inferred types of public values reference, so that the declarations of a consumer module can name them.
 - Treat `package.json` exports and supported runtimes as public contracts.

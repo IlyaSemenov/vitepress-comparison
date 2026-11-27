@@ -33,7 +33,7 @@ provide("comparison-tip", ref<string | null>(null))
 const selected = ref<string | null>(null)
 
 /** Highlights the row that the hash of the address identifies, which a link or the history can change. */
-function onHashChange() {
+function handleHashChange() {
   selected.value = decodeURIComponent(location.hash.slice(1)) || null
 }
 
@@ -48,11 +48,11 @@ function toggleRow(id: string) {
 }
 
 onMounted(() => {
-  onHashChange()
-  window.addEventListener("hashchange", onHashChange)
+  handleHashChange()
+  window.addEventListener("hashchange", handleHashChange)
 })
 
-onBeforeUnmount(() => window.removeEventListener("hashchange", onHashChange))
+onBeforeUnmount(() => window.removeEventListener("hashchange", handleHashChange))
 
 const statusLabels: Record<Status, string> = {
   supported: "Supported",

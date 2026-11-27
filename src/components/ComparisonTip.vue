@@ -57,7 +57,7 @@ function scheduleHide() {
   hideTimer = setTimeout(hide, 150)
 }
 
-function onPointerEnter(event: PointerEvent) {
+function handlePointerEnter(event: PointerEvent) {
   // A tap also enters, and its click opens or closes the popover.
   if (event.pointerType === "mouse" && !isKeyboardInAnotherTip()) show()
 }
@@ -69,11 +69,11 @@ function isKeyboardInAnotherTip(): boolean {
   return !!tip?.querySelector(".popover") && !root.value?.contains(focused)
 }
 
-function onPointerLeave(event: PointerEvent) {
+function handlePointerLeave(event: PointerEvent) {
   if (event.pointerType === "mouse") scheduleHide()
 }
 
-async function onClick() {
+async function handleClick() {
   let opens = !(open.value && pinned.value)
   if (props.pressed !== undefined) {
     emit("toggle")
@@ -89,19 +89,19 @@ async function onClick() {
   }
 }
 
-function onFocusOut(event: FocusEvent) {
+function handleFocusOut(event: FocusEvent) {
   if (!root.value?.contains(event.relatedTarget as Node | null)) hide()
 }
 
 /** Closes the popover on Escape, also one that hover opened while the focus is elsewhere. */
-function onDocumentKeydown(event: KeyboardEvent) {
+function handleDocumentKeydown(event: KeyboardEvent) {
   if (event.key !== "Escape") return
   // Focusing the trigger opens the popover, so it moves the focus out of the popover before hiding it.
   if (root.value?.contains(document.activeElement)) trigger.value?.focus()
   hide()
 }
 
-function onDocumentPointerDown(event: PointerEvent) {
+function handleDocumentPointerDown(event: PointerEvent) {
   if (!root.value?.contains(event.target as Node)) hide()
 }
 
@@ -129,16 +129,16 @@ function place() {
 }
 
 function listen() {
-  document.addEventListener("pointerdown", onDocumentPointerDown)
-  document.addEventListener("keydown", onDocumentKeydown)
+  document.addEventListener("pointerdown", handleDocumentPointerDown)
+  document.addEventListener("keydown", handleDocumentKeydown)
   // A scroll of the page or of the table moves the trigger, and the fixed popover follows it.
   window.addEventListener("scroll", place, { capture: true, passive: true })
   window.addEventListener("resize", place)
 }
 
 function unlisten() {
-  document.removeEventListener("pointerdown", onDocumentPointerDown)
-  document.removeEventListener("keydown", onDocumentKeydown)
+  document.removeEventListener("pointerdown", handleDocumentPointerDown)
+  document.removeEventListener("keydown", handleDocumentKeydown)
   window.removeEventListener("scroll", place, { capture: true })
   window.removeEventListener("resize", place)
 }
@@ -165,10 +165,10 @@ onBeforeUnmount(() => {
   <span
     ref="root"
     class="tip"
-    @pointerenter="onPointerEnter"
-    @pointerleave="onPointerLeave"
+    @pointerenter="handlePointerEnter"
+    @pointerleave="handlePointerLeave"
     @focusin="show"
-    @focusout="onFocusOut"
+    @focusout="handleFocusOut"
   >
     <button
       ref="trigger"
@@ -178,7 +178,7 @@ onBeforeUnmount(() => {
       :aria-expanded="open"
       :aria-pressed="pressed"
       :aria-controls="open ? `${id}-tip` : undefined"
-      @click="onClick"
+      @click="handleClick"
     >
       <slot name="trigger" />
     </button>
