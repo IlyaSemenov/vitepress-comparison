@@ -1,0 +1,74 @@
+{
+  "name": "vitepress-comparison",
+  "version": "0.0.0",
+  "description": "Feature comparison matrix component for VitePress sites",
+  "keywords": [
+    "comparison",
+    "documentation",
+    "matrix",
+    "vitepress",
+    "vue"
+  ],
+  "homepage": "https://ilyasemenov.github.io/vitepress-comparison/",
+  "bugs": "https://github.com/IlyaSemenov/vitepress-comparison/issues",
+  "license": "MIT",
+  "author": "Ilya Semenov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IlyaSemenov/vitepress-comparison.git"
+  },
+  "files": [
+    "README.md",
+    "dist",
+    "src",
+    "!src/**/*.type-test.ts"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.vue"
+  ],
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./src/index.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "docs:build": "vitepress build docs",
+    "docs:dev": "vitepress dev docs",
+    "docs:preview": "vitepress preview docs",
+    "lint": "oxlint --fix && oxfmt",
+    "lint:check": "oxlint && oxfmt --check",
+    "prepare": "lefthook install",
+    "prepublishOnly": "bun run build",
+    "release": "changesets-release",
+    "types": "tsc -p . --runExternalCode"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
+    "@changesets/cli": "^3.0.3",
+    "@ilyasemenov/oxc-config": "^0.1.3",
+    "@tsconfig/bun": "^1.0.12",
+    "@types/bun": "^1.4.5",
+    "changesets-release": "^2.3.0",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.7",
+    "typescript": "7.1.0-beta",
+    "vitepress": "^1.6.4",
+    "vize": "^0.808.0",
+    "vue": "^3.5.46"
+  },
+  "peerDependencies": {
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.0"
+  },
+  "packageManager": "bun@1.4.5"
+}
