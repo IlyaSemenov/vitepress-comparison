@@ -13,7 +13,7 @@ export const demoMatrix = defineMatrix({
     {
       id: "storage",
       title: "Storage",
-      link: { text: "Matrix data", href: "/matrix" },
+      link: { text: "Storage benchmarks", href: "https://example.com/benchmarks/storage" },
       features: [
         {
           id: "persistence",

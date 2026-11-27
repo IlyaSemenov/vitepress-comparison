@@ -14,3 +14,5 @@ Hover over or focus a feature title to see what it means, and hover over, focus,
 Click or tap a feature title to highlight its row and put its link in the address bar, and click it again to clear both.
 
 <ComparisonMatrix :matrix="demoMatrix" />
+
+The projects, features, and cells of this matrix follow [Matrix Data](./matrix).
