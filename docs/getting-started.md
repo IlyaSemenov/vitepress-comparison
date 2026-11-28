@@ -1,7 +1,7 @@
 # Getting Started
 
 Use a comparison matrix to show how your library and its alternatives support each feature: features in rows, projects in columns.
-See the [demo](./demo).
+See the [demo](/#demo).
 
 ## Install
 

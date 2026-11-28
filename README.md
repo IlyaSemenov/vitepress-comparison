@@ -2,7 +2,7 @@
 
 Feature comparison matrix component for VitePress sites: features in rows, projects in columns, with status icons and popovers with cell details.
 
-See the [documentation](https://ilyasemenov.github.io/vitepress-comparison/) and the [demo](https://ilyasemenov.github.io/vitepress-comparison/demo).
+See the [documentation and demo](https://ilyasemenov.github.io/vitepress-comparison/).
 
 ## Install
 

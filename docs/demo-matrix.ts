@@ -1,4 +1,4 @@
-// The matrix of docs/demo.md: fictional key-value stores, which show every status and kind of link.
+// The demo matrix of the home page docs/index.md: fictional key-value stores, which show every status and kind of link.
 
 import { defineMatrix } from "vitepress-comparison"
 
@@ -58,6 +58,20 @@ export const demoMatrix = defineMatrix({
             initech: "supported",
           },
         },
+        {
+          id: "replication",
+          title: "Replication",
+          description: "Copy the data to other nodes, which take over when a node fails.",
+          cells: {
+            kvik: {
+              status: "limited",
+              note: "Copies the data to one follower, which you promote by hand.",
+            },
+            acme: "supported",
+            globex: "supported",
+            initech: "unsupported",
+          },
+        },
       ],
     },
     {
@@ -89,6 +103,37 @@ export const demoMatrix = defineMatrix({
           cells: {
             kvik: "supported",
             acme: "unsupported",
+          },
+        },
+        {
+          id: "batch-reads",
+          title: "Batch reads",
+          description: "Read many keys in one round trip.",
+          cells: {
+            kvik: "supported",
+            acme: "supported",
+            globex: "supported",
+            initech: {
+              status: "limited",
+              note: "`mget` reads at most 100 keys per call.",
+            },
+          },
+        },
+        {
+          id: "secondary-indexes",
+          title: "Secondary indexes",
+          description: "Find records by a field of the value rather than by the key.",
+          cells: {
+            kvik: "unsupported",
+            acme: {
+              status: "external",
+              note: "The `acme-index` extension keeps the indexes up to date.",
+              href: "https://example.com/acme-index",
+            },
+            globex: {
+              status: "preview",
+              note: "Indexes only string fields.",
+            },
           },
         },
       ],
