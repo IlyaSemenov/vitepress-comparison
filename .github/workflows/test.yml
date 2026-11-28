@@ -40,6 +40,9 @@ jobs:
       - name: Typecheck package
         run: bun run types
 
+      - name: Test package
+        run: bun run test
+
       # The docs site renders its demo with the package, which covers its build and server-side rendering.
       - name: Build docs
         run: bun run docs:build

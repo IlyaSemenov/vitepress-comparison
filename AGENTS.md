@@ -26,7 +26,7 @@ Do not catalog files or restate information evident from their names and locatio
 - Keep a test of how several modules work together beside the module that combines them, or beside the modules it covers until such a module exists.
 - Keep a test helper that builds or reads internals beside them in `src/<module>/testing.ts`, so that nothing outside `src/` imports from `src/`.
 - Keep integration and package-boundary tests in `tests/`, importing the package by name: they see only the public API.
-- Render a new feature of the matrix in the demo of `docs/demo-matrix.ts`, whose build in CI renders the package by its name.
+- Render a new feature of the matrix in the demo of `docs/demo-matrix.ts`, and a way to extend the matrix, such as custom statuses, in a matrix of its own on its documentation page: their build in CI renders the package by its name.
 - Name runtime tests `*.test.ts` and compile-only type tests `*.type-test.ts`.
 - Name an event handler of a component `handle<Event>`, such as `handleClick`: the `on` prefix names a listener, such as the `onClick` prop.
 - Keep `src/index.ts` limited to explicit public exports.
@@ -41,6 +41,7 @@ Do not catalog files or restate information evident from their names and locatio
   Do not extract code that only looks alike.
 - Split a module when it holds several distinct concepts that read better apart.
 - Before adding a helper, search for an existing one that does the same.
+- Do not guard lookups by the ids of projects, features, and statuses against inherited object keys, such as `toString` or `constructor`.
 
 ## Refactoring
 

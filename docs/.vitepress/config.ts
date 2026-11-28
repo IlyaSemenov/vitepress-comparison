@@ -12,6 +12,7 @@ export default defineConfig({
     sidebar: [
       { text: "Getting Started", link: "/getting-started" },
       { text: "Matrix Data", link: "/matrix" },
+      { text: "Extending", link: "/extending" },
       { text: "Demo", link: "/#demo" },
     ],
     search: { provider: "local" },

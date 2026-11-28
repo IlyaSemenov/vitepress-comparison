@@ -21,6 +21,7 @@
     "README.md",
     "dist",
     "src",
+    "!src/**/*.test.ts",
     "!src/**/*.type-test.ts"
   ],
   "type": "module",
@@ -48,6 +49,7 @@
     "prepare": "lefthook install",
     "prepublishOnly": "bun run build",
     "release": "changesets-release",
+    "test": "bun test",
     "types": "tsc -p . --runExternalCode"
   },
   "devDependencies": {

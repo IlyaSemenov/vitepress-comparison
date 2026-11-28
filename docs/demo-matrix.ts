@@ -1,4 +1,4 @@
-// The demo matrix of the home page docs/index.md: fictional key-value stores, which show every status and kind of link.
+// The demo matrix of the home page docs/index.md: fictional key-value stores, which show every default status and kind of link.
 
 import { defineMatrix } from "vitepress-comparison"
 

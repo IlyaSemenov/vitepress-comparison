@@ -3,26 +3,24 @@
 import { useData, withBase } from "vitepress"
 import { computed, onBeforeUnmount, onMounted, provide, ref } from "vue"
 
-import { type Matrix, type Status, toCellDetails } from "../matrix"
+import { type Matrix, resolveCells } from "../matrix"
+import type { StatusDefinitions } from "../statuses"
 
 import ComparisonIcon from "./ComparisonIcon.vue"
 import ComparisonTip from "./ComparisonTip.vue"
 
-const props = defineProps<{ matrix: Matrix }>()
+const props = defineProps<{ matrix: Matrix<StatusDefinitions> }>()
 
-/** The groups with the cells of each feature in the order of the columns, each with its project. */
 /** Whether any project has a version, so that every column reserves the line of a version and the names align. */
 const hasVersions = computed(() => props.matrix.projects.some(project => project.version))
 
+/** The groups with the cells of each feature in the order of the columns, each with its project and the definition of its status. */
 const groups = computed(() =>
   props.matrix.groups.map(group => ({
     ...group,
     features: group.features.map(feature => ({
       ...feature,
-      cells: props.matrix.projects.map(project => ({
-        ...toCellDetails(feature.cells[project.id] ?? "unknown"),
-        project,
-      })),
+      cells: resolveCells(props.matrix, feature),
     })),
   })),
 )
@@ -53,18 +51,6 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => window.removeEventListener("hashchange", handleHashChange))
-
-const statusLabels: Record<Status, string> = {
-  supported: "Supported",
-  limited: "Limited or manual",
-  external: "Separate library",
-  preview: "Preview feature",
-  unsupported: "Not supported",
-  declined: "Declined by maintainers",
-  unknown: "Not reviewed yet",
-}
-
-const statuses = Object.keys(statusLabels) as Status[]
 
 /** Renders a text of the data as HTML: escapes it and renders its code in backticks as `<code>`. */
 function toHtml(text: string): string {
@@ -158,12 +144,10 @@ function toHref(href: string): string {
             >
               <ComparisonTip
                 :id="`${feature.id}-${cell.project.id}`"
-                :label="`${cell.project.name}: ${statusLabels[cell.status]}`"
+                :label="`${cell.project.name}: ${cell.definition.label}`"
               >
-                <template #trigger><ComparisonIcon :status="cell.status" /></template>
-                <strong class="status"
-                  >{{ cell.project.name }}: {{ statusLabels[cell.status] }}</strong
-                >
+                <template #trigger><ComparisonIcon :status="cell.definition" /></template>
+                <strong class="status">{{ cell.project.name }}: {{ cell.definition.label }}</strong>
                 <span v-if="cell.note" v-html="toHtml(cell.note)" />
                 <span v-if="cell.version" class="checked">Checked in {{ cell.version }}.</span>
                 <span v-if="cell.href || cell.plan" class="links">
@@ -184,9 +168,9 @@ function toHref(href: string): string {
       </table>
     </div>
     <ul class="legend">
-      <li v-for="status in statuses" :key="status">
+      <li v-for="(status, id) in matrix.statuses" :key="id">
         <ComparisonIcon :status="status" />
-        {{ statusLabels[status] }}
+        {{ status.label }}
       </li>
     </ul>
   </div>

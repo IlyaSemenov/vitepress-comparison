@@ -83,3 +83,4 @@ A status tells what a project can do for a feature, not how close it is to the f
 - `unknown`: not reviewed yet, which does not mean `unsupported`.
 
 The legend under the matrix shows the icon of each status.
+To add statuses of your own, see [Extending](./extending#custom-statuses).
