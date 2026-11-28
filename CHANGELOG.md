@@ -1,5 +1,11 @@
 # vitepress-comparison
 
+## 1.1.0
+
+### Minor Changes
+
+- 96001ec: Add the `statuses` option of `defineMatrix`, which sets the statuses of a matrix with their icons, colors, and labels; spread the exported `defaultStatuses` into it to keep the default ones.
+
 ## 1.0.2
 
 ### Patch Changes
