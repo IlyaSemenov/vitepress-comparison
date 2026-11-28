@@ -1,5 +1,11 @@
 # vitepress-comparison
 
+## 1.2.0
+
+### Minor Changes
+
+- b6cb031: The legend of a matrix lists only the statuses that its cells take.
+
 ## 1.1.0
 
 ### Minor Changes
