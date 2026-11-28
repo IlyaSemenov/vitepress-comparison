@@ -3,7 +3,7 @@
 import { useData, withBase } from "vitepress"
 import { computed, onBeforeUnmount, onMounted, provide, ref } from "vue"
 
-import { type Matrix, resolveCells } from "../matrix"
+import { type Matrix, resolveMatrix } from "../matrix"
 import type { StatusDefinitions } from "../statuses"
 
 import ComparisonIcon from "./ComparisonIcon.vue"
@@ -14,16 +14,8 @@ const props = defineProps<{ matrix: Matrix<StatusDefinitions> }>()
 /** Whether any project has a version, so that every column reserves the line of a version and the names align. */
 const hasVersions = computed(() => props.matrix.projects.some(project => project.version))
 
-/** The groups with the cells of each feature in the order of the columns, each with its project and the definition of its status. */
-const groups = computed(() =>
-  props.matrix.groups.map(group => ({
-    ...group,
-    features: group.features.map(feature => ({
-      ...feature,
-      cells: resolveCells(props.matrix, feature),
-    })),
-  })),
-)
+/** The groups with the cells of each feature in the order of the columns, and the legend of the statuses that the cells take. */
+const resolved = computed(() => resolveMatrix(props.matrix))
 
 provide("comparison-tip", ref<string | null>(null))
 
@@ -102,7 +94,7 @@ function toHref(href: string): string {
             </th>
           </tr>
         </thead>
-        <tbody v-for="group in groups" :key="group.id">
+        <tbody v-for="group in resolved.groups" :key="group.id">
           <tr class="group">
             <th :id="group.id" :colspan="matrix.projects.length + 1" scope="rowgroup">
               <span class="group-title"
@@ -168,9 +160,9 @@ function toHref(href: string): string {
       </table>
     </div>
     <ul class="legend">
-      <li v-for="(status, id) in matrix.statuses" :key="id">
-        <ComparisonIcon :status="status" />
-        {{ status.label }}
+      <li v-for="status in resolved.legend" :key="status.id">
+        <ComparisonIcon :status="status.definition" />
+        {{ status.definition.label }}
       </li>
     </ul>
   </div>

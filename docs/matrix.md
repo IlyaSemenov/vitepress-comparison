@@ -82,5 +82,5 @@ A status tells what a project can do for a feature, not how close it is to the f
 - `declined`: missing because its maintainers declined it; set `href` to their decision.
 - `unknown`: not reviewed yet, which does not mean `unsupported`.
 
-The legend under the matrix shows the icon of each status.
+The legend under the matrix shows the icon of each status that its cells take.
 To add statuses of your own, see [Extending](./extending#custom-statuses).

@@ -103,6 +103,30 @@ export function defineMatrix<
   return result as Matrix<S>
 }
 
+/**
+ * Resolves a matrix for the rendering: its groups with the cells of each feature in the order of the columns, and its legend.
+ * The legend lists the statuses that the cells take, in the order of the keys of `matrix.statuses`, and leaves out the others.
+ * Throws when a cell takes a status that the matrix lacks, or lacks the `href` that its status requires.
+ */
+export function resolveMatrix(matrix: Matrix<StatusDefinitions>) {
+  const groups = matrix.groups.map(group => ({
+    ...group,
+    features: group.features.map(feature => ({
+      ...feature,
+      cells: resolveCells(matrix, feature),
+    })),
+  }))
+  const used = new Set(
+    groups.flatMap(group =>
+      group.features.flatMap(feature => feature.cells.map(cell => cell.status)),
+    ),
+  )
+  const legend = Object.entries(matrix.statuses)
+    .filter(([id]) => used.has(id))
+    .map(([id, definition]) => ({ id, definition }))
+  return { groups, legend }
+}
+
 /** A cell of a feature resolved for the rendering: its details with its project and the definition of its status. */
 export type ResolvedCell = CellDetails<StatusDefinitions> & {
   project: Project

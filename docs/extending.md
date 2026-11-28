@@ -41,7 +41,7 @@ Each status has:
 - `color`: the CSS color of its icon.
 - `requiresHref`: when `true`, each cell of the status sets `href`, as `declined` does.
 
-The legend lists the statuses in the order of their keys.
+The legend lists the statuses that the cells take, in the order of their keys.
 To override a default status, spread its definition and change its fields, such as `supported: { ...defaultStatuses.supported, label: "Yes" }`.
 To leave out default statuses, list the ones you keep, such as `unknown: defaultStatuses.unknown`, instead of spreading them all.
 Keep `unknown`: a project without a cell takes it.
