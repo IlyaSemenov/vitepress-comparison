@@ -65,7 +65,7 @@
     "tsdown": "^0.23.7",
     "typescript": "7.1.0-beta",
     "vitepress": "^1.6.4",
-    "vize": "^0.808.0",
+    "vize": "^0.817.0",
     "vue": "^3.5.46"
   },
   "peerDependencies": {
