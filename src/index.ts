@@ -1,4 +1,4 @@
-import Component from "./components/ComparisonMatrix.vue"
+import ComparisonMatrix from "./components/ComparisonMatrix.vue"
 import type { Matrix } from "./matrix"
 import type { StatusDefinitions } from "./statuses"
 
@@ -8,7 +8,7 @@ export interface ComparisonMatrixProps {
 }
 
 /** The comparison matrix of a page: features in rows, projects in columns, the first of which the matrix highlights. */
-export const ComparisonMatrix = Component
+export { ComparisonMatrix }
 
 export { defineMatrix } from "./matrix"
 export type { Cell, CellDetails, Feature, Group, Matrix, Project } from "./matrix"
