@@ -19,8 +19,8 @@ Do not catalog files or restate information evident from their names and locatio
 - Ship the sources: the package exports `src/index.ts`, which the Vite of the consuming VitePress site compiles with its components, styles, and `?raw` SVG imports, and the build only emits declarations.
   A compiled entry would break the site build: Vite externalizes it in server-side rendering, where `vitepress` does not export the client API that the components import.
 - Use only what a VitePress site resolves without configuration: Vue components, CSS, Vite query imports such as `?raw`, and the VitePress client API.
-- Export the component directly from `src/index.ts` so its declarations retain the props inferred from the Vue source.
-- Use explicit `.ts` specifiers for relative TypeScript imports that appear in emitted declarations, so source imports name shipped files and Node16 or NodeNext can resolve the declarations.
+- Emit declarations with Vize and bundle them with tsdown.
+  The TypeScript content mapper supports type checking, but its declaration output can reference Vize helpers without importing them.
 - Name a directory of one concept in the singular, such as `parser/`, and a directory of like items in the plural, such as `rules/`.
 - Keep focused module tests beside their source: `foo.test.ts` and `foo.type-test.ts` test `foo.ts`.
 - Test each behavior at the lowest level that can check it: a helper directly, a module that combines helpers by its own unit tests.

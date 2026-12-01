@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The icon of a status of a comparison matrix, which inlines the SVG of the status, so that `currentColor` takes the color of the status.
-import type { StatusDefinition } from "../statuses.ts"
+import type { StatusDefinition } from "../statuses"
 
 defineProps<{ status: StatusDefinition }>()
 </script>
