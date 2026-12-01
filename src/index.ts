@@ -7,7 +7,6 @@ export interface ComparisonMatrixProps {
   matrix: Matrix<StatusDefinitions>
 }
 
-/** The comparison matrix of a page: features in rows, projects in columns, the first of which the matrix highlights. */
 export { ComparisonMatrix }
 
 export { defineMatrix } from "./matrix"
