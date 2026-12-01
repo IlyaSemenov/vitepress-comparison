@@ -3,8 +3,8 @@
 import { useData, withBase } from "vitepress"
 import { computed, onBeforeUnmount, onMounted, provide, ref } from "vue"
 
-import { type Matrix, resolveMatrix } from "../matrix.js"
-import type { StatusDefinitions } from "../statuses.js"
+import { type Matrix, resolveMatrix } from "../matrix.ts"
+import type { StatusDefinitions } from "../statuses.ts"
 
 import ComparisonIcon from "./ComparisonIcon.vue"
 import ComparisonTip from "./ComparisonTip.vue"

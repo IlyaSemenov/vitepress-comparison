@@ -1,6 +1,6 @@
 // The model of a comparison matrix, which ComparisonMatrix renders.
 
-import { defaultStatuses, type StatusDefinition, type StatusDefinitions } from "./statuses.js"
+import { defaultStatuses, type StatusDefinition, type StatusDefinitions } from "./statuses.ts"
 
 /** The ids of the statuses of a set whose cells require `href`. */
 type StatusRequiringHref<S extends StatusDefinitions> = {
