@@ -40,7 +40,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsdown",
+    "build": "vize check src/index.ts --declaration --declaration-dir .vize-declarations && tsdown",
     "docs:build": "vitepress build docs",
     "docs:dev": "vitepress dev docs",
     "docs:preview": "vitepress preview docs",
@@ -65,7 +65,7 @@
     "tsdown": "^0.23.7",
     "typescript": "7.1.0-beta",
     "vitepress": "^1.6.4",
-    "vize": "^0.817.0",
+    "vize": "^0.819.0",
     "vue": "^3.5.46"
   },
   "peerDependencies": {
